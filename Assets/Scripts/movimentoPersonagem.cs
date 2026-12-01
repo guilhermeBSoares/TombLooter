@@ -1,10 +1,13 @@
 using System;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class movimentoPersonagem : MonoBehaviour
 {
+    public gerenciarPontuacao gerenciarPontuacao;
+
     private Rigidbody2D rb2d;
     public float jumpForce = 10f;
 
@@ -20,21 +23,11 @@ public class movimentoPersonagem : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Keyboard.current.spaceKey.wasPressedThisFrame && isOnFloor != false)
+        if(Keyboard.current.spaceKey.wasPressedThisFrame && isOnFloor == true)
         {
-            isJumping = true;
-            rb2d.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            Pular();
         }
 
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if(isJumping == true)
-        {
-            isOnFloor = false;
-            Debug.Log("Saiu do chão.");
-        }
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -43,5 +36,14 @@ public class movimentoPersonagem : MonoBehaviour
         isJumping = false;
 
         Debug.Log("Voltou pro chão.");
+    }
+
+    void Pular()
+    {
+        isOnFloor = false;
+        isJumping = true;
+        rb2d.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+
+        gerenciarPontuacao.AdicionarPontos(1);
     }
 }
